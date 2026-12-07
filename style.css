@@ -112,7 +112,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    ========================================================= */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: var(--hero-bg); color: var(--ink);
   display: grid; grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.25fr) minmax(170px, .5fr); align-items: center; padding: 130px var(--pad) 70px; gap: 24px; touch-action: pan-y; }
-.hero__wipe { position: absolute; inset: 0; z-index: 0; clip-path: circle(0% at 50% 50%); pointer-events: none; }
+.hero__wipe { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.hero__wipe i { position: absolute; border-radius: 50%; transform: scale(0); will-change: transform; }
 .hero__ring { position: absolute; left: 50%; top: 52%; width: min(64vw, 720px); aspect-ratio: 1; translate: -50% -50%; z-index: 1; pointer-events: none; }
 .hero__ring span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--ink); opacity: .14; }
 .hero__ring span:last-child { inset: 12%; opacity: .08; border-style: dashed; animation: spin 80s linear infinite; }
@@ -359,6 +360,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .process__track { flex-direction: column; width: auto; }
   .step, .step--wide { width: 100%; }
   .process__bar { display: none; }
+  /* Celular: menos filtros pesados para a troca de blend ficar fluida */
+  .grain { display: none; }
+  .particles svg { filter: none; }
+  .particles .p.is-back { filter: none; opacity: .55; }
+  .bag svg { filter: drop-shadow(0 22px 18px rgba(10, 5, 2, .4)); }
+  .bag-shadow { filter: none; }
+  .hero__ring span:last-child { animation: none; }
 }
 @media (max-width: 520px) {
   .stats { grid-template-columns: 1fr 1fr; }

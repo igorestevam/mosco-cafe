@@ -180,6 +180,8 @@
   const bagHolder = $('#bag');
   const bagTilt = $('#bagTilt');
   const wipe = $('#heroWipe');
+  const wipeDot = document.createElement('i');
+  wipe.appendChild(wipeDot);
   const wordEl = $('#heroWord');
   const partsEl = $('#particles');
   const pileEl = $('#pile');
@@ -324,7 +326,6 @@
     let ox = 50, oy = 52;
     if (origin) { ox = (origin.x - hr.left) / hr.width * 100; oy = (origin.y - hr.top) / hr.height * 100; }
     else { const br = bagTilt.getBoundingClientRect(); ox = (br.left + br.width / 2 - hr.left) / hr.width * 100; oy = (br.top + br.height / 2 - hr.top) / hr.height * 100; }
-    wipe.style.background = b.bg;
 
     const tl = gsap.timeline({ onComplete: () => { busy = false; startProgress(); } });
 
@@ -339,19 +340,32 @@
     tl.to(infoBits, { y: -18, opacity: 0, duration: .4, stagger: .04, ease: 'power2.in' }, .05);
     tl.to($('.hero__ring'), { rotation: `+=${dir * 90}`, scale: .9, duration: .8, ease: 'power3.in' }, 0);
 
-    // Troca de cor em círculo
-    tl.fromTo(wipe, { clipPath: `circle(0% at ${ox}% ${oy}%)` }, { clipPath: `circle(150% at ${ox}% ${oy}%)`, duration: 1.15, ease: 'power3.inOut' }, .2);
-    tl.to(root, { '--ink': b.ink, '--ink-soft': b.inkSoft, '--accent': b.accent, duration: .7, ease: 'power2.inOut' }, .55);
+    // Troca de cor em círculo (só transform: roda na GPU, sem repintar a tela)
+    const px = ox / 100 * hr.width, py = oy / 100 * hr.height;
+    const R = Math.hypot(Math.max(px, hr.width - px), Math.max(py, hr.height - py)) + 2;
+    wipeDot.style.background = b.bg;
+    gsap.set(wipeDot, { width: R * 2, height: R * 2, left: px - R, top: py - R, scale: 0, force3D: true });
+    tl.to(wipeDot, { scale: 1, duration: 1.1, ease: 'power3.inOut', force3D: true }, .2);
+    // Todas as cores trocam de uma vez (um único recálculo de estilo); o fundo antigo fica preso no hero até o círculo cobrir
+    const oldBg = BLENDS[cur].bg;
+    tl.add(() => { hero.style.backgroundColor = oldBg; setVars(b); }, .7);
 
     // Entrada
+    // Monta o pacote e as partículas novas antes (invisíveis) para não pesar no meio da animação
+    let nb, newParts;
+    tl.add(() => {
+      nb = makeBag(b, next);
+      gsap.set(nb, { opacity: 0 });
+      newParts = makeParticles(b);
+      newParts.forEach(it => gsap.set(it.pe, { opacity: 0, scale: 0 }));
+    }, .38);
     tl.add(() => {
       oldBag && oldBag.remove();
       oldParts.forEach(it => it.el.remove());
       cur = next;
       setInfo(b, next);
       const chars = setWord(b);
-      const nb = makeBag(b, next);
-      parts = makeParticles(b);
+      parts = newParts;
       gsap.fromTo(nb, { rotationY: dir * 85, xPercent: dir * 70, scale: .82, opacity: 0 }, { rotationY: 0, xPercent: 0, scale: 1, opacity: 1, duration: 1.3, ease: 'expo.out' });
       gsap.fromTo(nb, { y: 0 }, { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.3 });
       gsap.fromTo(chars, { yPercent: 105 }, { yPercent: 0, duration: 1, stagger: .035, ease: 'expo.out' });
@@ -361,7 +375,7 @@
       gsap.to($('.hero__ring'), { scale: 1, duration: 1.2, ease: 'expo.out' });
       enterParticles(parts, .05);
     }, .72);
-    tl.add(() => { setVars(b); gsap.set(wipe, { clipPath: 'circle(0% at 50% 50%)' }); }, 1.36);
+    tl.add(() => { hero.style.backgroundColor = ''; gsap.set(wipeDot, { scale: 0 }); }, 1.32);
   }
 
   // Formato: grãos ou moído
