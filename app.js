@@ -721,7 +721,7 @@
       .add(() => loader.remove());
   }
 
-  const setBar = () => root.style.setProperty('--bar', $('.demo-bar').offsetHeight + 'px');
+  const setBar = () => root.style.setProperty('--bar', (($('.demo-bar') || {}).offsetHeight || 0) + 'px');
   setBar();
   window.addEventListener('resize', setBar);
   window.addEventListener('resize', () => { pileEl.style.height = (pileEl.offsetWidth * .4) + 'px'; });

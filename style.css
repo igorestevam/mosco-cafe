@@ -68,11 +68,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (hover: hover) and (pointer: fine) { .cursor { display: grid; } .cursor-dot { display: block; } }
 
 /* ---------- Barra demo e topo ---------- */
-.demo-bar { position: relative; z-index: 60; display: flex; justify-content: center; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 8px 16px; background: var(--beige); color: var(--cafe); font-size: 13px; text-align: center; }
-.demo-bar a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
-.demo-bar svg { width: 14px; }
 
-.hdr { position: fixed; left: 0; right: 0; top: var(--bar, 37px); z-index: 50; display: flex; align-items: center; gap: 32px; padding: 18px var(--pad); color: var(--ink); transition: top .5s var(--ease), background-color .4s, color .6s, padding .4s; }
+.hdr { position: fixed; left: 0; right: 0; top: var(--bar, 0px); z-index: 50; display: flex; align-items: center; gap: 32px; padding: 18px var(--pad); color: var(--ink); transition: top .5s var(--ease), background-color .4s, color .6s, padding .4s; }
 .hdr.is-scrolled { top: 0; background: rgba(27, 15, 10, .72); color: var(--cream); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; }
 .hdr.is-hidden { transform: translateY(-110%); }
 .hdr { transition: transform .5s var(--ease), top .5s var(--ease), background-color .4s, color .6s, padding .4s; }
@@ -329,9 +326,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hdr { gap: 12px; }
   .hdr__nav, .hdr .btn { display: none; }
   .burger { display: block; z-index: 46; }
-  .hero { height: auto; min-height: 100svh; grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding: calc(var(--bar, 37px) + 64px) 20px 120px; gap: 0; align-content: start; }
-  .demo-bar { font-size: 12px; padding: 6px 12px; }
-  .hero__stage { grid-column: 1; grid-row: 1; height: 50svh; min-height: 360px; }
+  .hero { height: auto; min-height: 100svh; grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding: calc(var(--bar, 0px) + 64px) 20px 120px; gap: 0; align-content: start; }
+    .hero__stage { grid-column: 1; grid-row: 1; height: 50svh; min-height: 360px; }
   .bag-tilt { width: min(46vw, 230px); }
   .pile { width: min(66vw, 320px); bottom: 2%; }
   .hero__ring { top: 30%; width: 120vw; }
