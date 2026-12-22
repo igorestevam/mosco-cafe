@@ -8,6 +8,8 @@
   'use strict';
 
   const WHATSAPP = '5527992249680';
+  // Vai no fim de toda mensagem: quem recebe sabe de qual site veio, e quem envia sabe com quem está falando.
+  const WHATSAPP_ORIGIN = '\n\n(Enviado pelo site da Mosco, criado pela ClickFocus)';
   const AUTOPLAY_SECONDS = 7;
 
   const BLENDS = [
@@ -62,7 +64,7 @@
   if (reduce) gsap.globalTimeline.timeScale(4);
 
   /* ---------- Links de WhatsApp ---------- */
-  const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text + WHATSAPP_ORIGIN)}`;
 
   /* =========================================================
      DESENHOS (embalagem, ingredientes, montes de café)
@@ -197,6 +199,8 @@
   let titleSplit = null;
   let progressTween = null;
   let heroVisible = true;
+  let picked = false;  // o visitante já escolheu: a troca automática não mexe mais no pedido
+  let pending = null;  // escolha feita durante uma transição, aplicada assim que ela termina
 
   // Navegação
   navEl.innerHTML = BLENDS.map((b, i) => `
@@ -304,6 +308,7 @@
     $$('.bar i', navEl).forEach(i => gsap.set(i, { scaleX: 0 }));
     if (reduce) return;
     const bar = $('.bar i', navBtns[cur]);
+    if (picked) { gsap.set(bar, { scaleX: 1 }); return; }
     progressTween = gsap.fromTo(bar, { scaleX: 0 }, {
       scaleX: 1, duration: AUTOPLAY_SECONDS, ease: 'none',
       onComplete: () => { if (heroVisible && !document.hidden) go((cur + 1) % BLENDS.length, 1); else startProgress(); }
@@ -327,7 +332,11 @@
     if (origin) { ox = (origin.x - hr.left) / hr.width * 100; oy = (origin.y - hr.top) / hr.height * 100; }
     else { const br = bagTilt.getBoundingClientRect(); ox = (br.left + br.width / 2 - hr.left) / hr.width * 100; oy = (br.top + br.height / 2 - hr.top) / hr.height * 100; }
 
-    const tl = gsap.timeline({ onComplete: () => { busy = false; startProgress(); } });
+    const tl = gsap.timeline({ onComplete: () => {
+      busy = false;
+      startProgress();
+      if (pending) { const [i, d] = pending; pending = null; go(i, d); }
+    } });
 
     // Saída
     oldParts.forEach(it => {
@@ -378,6 +387,14 @@
     tl.add(() => { hero.style.backgroundColor = ''; gsap.set(wipeDot, { scale: 0 }); }, 1.32);
   }
 
+  // Escolha feita pelo visitante: para a troca automática e nunca se perde no meio de uma transição
+  function pick(next, dir, origin) {
+    picked = true;
+    if (busy) { pending = [next, dir]; return; }
+    if (next === cur) startProgress(); else go(next, dir, origin);
+  }
+  const step = dir => pick((cur + dir + BLENDS.length) % BLENDS.length, dir);
+
   // Formato: grãos ou moído
   $$('button', fmtWrap).forEach(btn => btn.addEventListener('click', () => {
     const f = btn.dataset.fmt;
@@ -392,18 +409,19 @@
       .to(bagHolder, { scaleY: 1, scaleX: 1, duration: .9, ease: 'elastic.out(1.1, .35)' });
     renderPile(true);
     updateBuy();
+    picked = true;
     startProgress();
   }));
 
   navBtns.forEach((btn, i) => btn.addEventListener('click', e => {
-    go(i, i > cur ? 1 : -1, e.clientX ? { x: e.clientX, y: e.clientY } : null);
+    pick(i, i > cur ? 1 : -1, e.clientX ? { x: e.clientX, y: e.clientY } : null);
   }));
-  $('#nextBtn').addEventListener('click', () => go((cur + 1) % BLENDS.length, 1));
-  $('#prevBtn').addEventListener('click', () => go((cur - 1 + BLENDS.length) % BLENDS.length, -1));
+  $('#nextBtn').addEventListener('click', () => step(1));
+  $('#prevBtn').addEventListener('click', () => step(-1));
   document.addEventListener('keydown', e => {
     if (!heroVisible || /input|textarea/i.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight') go((cur + 1) % BLENDS.length, 1);
-    if (e.key === 'ArrowLeft') go((cur - 1 + BLENDS.length) % BLENDS.length, -1);
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
   });
 
   // Arrastar / deslizar
@@ -413,7 +431,7 @@
   window.addEventListener('pointerup', e => {
     if (downX === null) return;
     const dx = e.clientX - downX; downX = null;
-    if (Math.abs(dx) > 50) dx < 0 ? go((cur + 1) % BLENDS.length, 1) : go((cur - 1 + BLENDS.length) % BLENDS.length, -1);
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
 
   // Paralaxe com o mouse
@@ -447,7 +465,8 @@
     const b0 = bagHolder.lastElementChild;
     const tl = gsap.timeline({ onComplete: startProgress });
     tl.from(b0, { y: 140, rotationY: -40, scale: .8, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0)
-      .to(b0, { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }, 1.6)
+      // Fora da linha do tempo: um laço infinito dentro dela impediria o fim e a troca automática nunca começaria
+      .add(() => gsap.to(b0, { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }), 1.6)
       .from($$('.c', wordEl), { yPercent: 105, duration: 1.2, stagger: .05, ease: 'expo.out' }, .1)
       .from(titleSplit.words, { yPercent: 110, duration: 1.1, stagger: .08, ease: 'expo.out' }, .3)
       .from(['.hero__count', '#heroOrigin', '#heroNotes', '.hero__meta', '.fmt', '.hero__cta'], { y: 26, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out' }, .35)
