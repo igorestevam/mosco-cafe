@@ -6,7 +6,7 @@
 <title>Mosco Torrefação | café em grãos e moído, de torra lenta</title>
 <meta name="description" content="Cinco blends de café especial, em grãos ou moído na hora, torrados devagar em pequenos lotes.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2A1810">
+<meta name="theme-color" content="#140806">
 <link rel="canonical" href="https://mosco-cafe.vercel.app/">
 
 <!-- Prévia de link (Google, WhatsApp, redes) -->
@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://mosco-cafe.vercel.app/">
 <meta property="og:title" content="Mosco Torrefação | café bom não tem pressa">
 <meta property="og:description" content="Cinco blends de torra lenta, em grãos ou moído na hora do envio. Escolha o seu e peça pelo WhatsApp.">
-<meta property="og:image" content="https://mosco-cafe.vercel.app/og.jpg">
-<meta property="og:image:secure_url" content="https://mosco-cafe.vercel.app/og.jpg">
+<meta property="og:image" content="https://mosco-cafe.vercel.app/og.jpg?v=2">
+<meta property="og:image:secure_url" content="https://mosco-cafe.vercel.app/og.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,319 +25,132 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mosco Torrefação | café bom não tem pressa">
 <meta name="twitter:description" content="Cinco blends de torra lenta, em grãos ou moído na hora do envio.">
-<meta name="twitter:image" content="https://mosco-cafe.vercel.app/og.jpg">
+<meta name="twitter:image" content="https://mosco-cafe.vercel.app/og.jpg?v=2">
 <meta name="twitter:image:alt" content="Pacotes de café Mosco Torrefação sobre fundo marrom">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/trufado-1672.webp" imagesrcset="img/trufado-960.webp 960w, img/trufado-1672.webp 1672w" imagesizes="(max-width: 900px) 180vw, 116vw" fetchpriority="high">
 <link href="style.css" rel="stylesheet">
 </head>
-<body class="is-loading">
-
-<!-- Abertura -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__in">
-    <svg class="loader__bean" viewBox="0 0 60 80"><use href="#i-bean"/></svg>
-    <div class="loader__word"><span>M</span><span>O</span><span>S</span><span>C</span><span>O</span></div>
-    <div class="loader__count"><span id="loaderNum">0</span>%</div>
-  </div>
-</div>
-
-<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="hdr" id="hdr">
-  <a class="logo" href="#topo" aria-label="Mosco Torrefação, início">
-    <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7c-6 5-6 21 0 26M20 7c6 5 6 21 0 26" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c-2.6 4-2.6 18 0 22" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-    <span class="logo__txt">Mosco<small>Torrefação</small></span>
-  </a>
-  <nav class="hdr__nav" aria-label="Navegação principal">
-    <a href="#blends" data-cursor="hover">Blends</a>
-    <a href="#processo" data-cursor="hover">Processo</a>
-    <a href="#formatos" data-cursor="hover">Grão ou moído</a>
-    <a href="#assinatura" data-cursor="hover">Assinatura</a>
-  </nav>
-  <a class="btn btn--line btn--sm magnetic" href="#assinatura" data-cursor="hover"><span>Comprar</span></a>
-  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-</header>
-<nav class="menu" id="menu" aria-label="Menu" hidden>
-  <a href="#blends">Blends</a>
-  <a href="#processo">Processo</a>
-  <a href="#formatos">Grão ou moído</a>
-  <a href="#assinatura">Assinatura</a>
-</nav>
-
+<body>
 <main id="topo">
 
-  <!-- ===== HERO: troca de blend ===== -->
-  <section class="hero" id="blends" aria-roledescription="carrossel" aria-label="Blends da Mosco">
-    <div class="hero__wipe" id="heroWipe" aria-hidden="true"></div>
-    <div class="hero__ring" aria-hidden="true"><span></span><span></span></div>
-    <div class="hero__word" id="heroWord" aria-hidden="true"></div>
+<!-- ===== Vitrine: coleção dos cinco cafés ===== -->
+<section id="blends" class="hero" aria-label="Cafés Mosco">
+<header>
+<a href="#blends" class="word" aria-label="Mosco Torrefação, início"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7c-6 5-6 21 0 26M20 7c6 5 6 21 0 26" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c-2.6 4-2.6 18 0 22" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Mosco<small>Torrefação</small></span></a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu">☰</button>
+<nav class="links" id="links" aria-label="Navegação principal"><a href="#blends">Blends</a><a href="#processo">Processo</a><a href="#formatos">Grão ou moído</a><a href="#assinatura">Assinatura</a><a href="#assinatura" class="headbuy">Comprar ﹀</a></nav>
+</header>
+<div class="scene" id="heroScene" aria-hidden="true"><div class="frame" style="--patch:#ead6c3;--label:#311911"><img draggable="false" alt="" width="1672" height="941" fetchpriority="high" decoding="async" src="img/trufado-1672.webp" srcset="img/trufado-960.webp 960w, img/trufado-1672.webp 1672w" sizes="(max-width: 900px) 180vw, 116vw"><b style="top:67.8%">MOÍDO</b></div></div>
+<div class="intro">
+<div aria-live="polite" aria-atomic="true">
+<div class="row"><span id="origin" class="kicker">Cerrado Mineiro</span><span class="counter" aria-hidden="true"><span id="number"></span><i><b></b></i>05</span></div>
+<h1 id="heroTitle">Trufado</h1><p id="notes">Chocolate amargo, cacau e um final aveludado de trufa.</p>
+<dl class="meta"><div><dt>Torra</dt><dd id="roast">Média-escura</dd></div><div><dt>Intensidade</dt><dd id="intensity" role="img"></dd></div><div><dt>250 g</dt><dd id="heroPrice">R$ 52,90</dd></div></dl>
+</div>
+<div class="mode" role="group" aria-label="Formato do café"><button type="button" aria-pressed="true">Em grãos</button><button type="button" aria-pressed="false">Moído</button></div>
+<label id="methodLabel" hidden>Moagem <select id="selectMethod" aria-label="Método de preparo"></select></label>
+<button type="button" class="cta" id="buy">Pedir pelo WhatsApp <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></button>
+</div>
+<div class="range" role="group" aria-label="Nossos blends"><p>Nossos blends</p></div>
+<a class="quick" href="#processo">↓　 Como torramos</a>
+<div class="paging"><button type="button" aria-label="Café anterior">←</button><button type="button" aria-label="Próximo café">→</button></div>
+</section>
 
-    <div class="hero__stage" id="heroStage">
-      <div class="particles" id="particles" aria-hidden="true"></div>
-      <div class="bag-tilt" id="bagTilt">
-        <div class="bag" id="bag"></div>
-        <div class="bag-shadow" aria-hidden="true"></div>
-      </div>
-      <div class="pile" id="pile" aria-hidden="true"></div>
-    </div>
+<!-- ===== Manifesto ===== -->
+<section class="manifesto" id="manifesto"><div class="cap">Manifesto</div><h2>Café bom <em>não tem pressa.</em></h2><p>Torramos em pequenos lotes por 18 minutos. Depois, os grãos descansam por 72 horas antes de ir para a embalagem.</p></section>
 
-    <div class="hero__info" id="heroInfo" aria-live="polite">
-      <p class="hero__count"><span id="heroIdx">01</span><i></i><span id="heroTotal">05</span></p>
-      <p class="hero__origin" id="heroOrigin">Cerrado Mineiro</p>
-      <h1 class="hero__title" id="heroTitle">Trufado</h1>
-      <p class="hero__notes" id="heroNotes"></p>
-      <dl class="hero__meta">
-        <div><dt>Torra</dt><dd id="heroRoast"></dd></div>
-        <div><dt>Intensidade</dt><dd class="dots" id="heroInt"></dd></div>
-        <div><dt>250 g</dt><dd id="heroPrice"></dd></div>
-      </dl>
-      <div class="fmt" role="radiogroup" aria-label="Formato">
-        <span class="fmt__pill" aria-hidden="true"></span>
-        <button type="button" role="radio" aria-checked="true" data-fmt="graos" data-cursor="hover">Em grãos</button>
-        <button type="button" role="radio" aria-checked="false" data-fmt="moido" data-cursor="hover">Moído</button>
-      </div>
-      <div class="hero__cta">
-        <a class="btn btn--solid magnetic" id="heroBuy" href="#" target="_blank" rel="noopener" data-cursor="hover"><span>Pedir pelo WhatsApp</span></a>
-        <a class="link-arrow" href="#processo" data-cursor="hover">Como torramos
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-      </div>
-    </div>
+<!-- ===== Do pé à xícara ===== -->
+<section id="processo" aria-label="Do pé à xícara">
+<div class="sec">
+<header><a class="chap" href="#blends" aria-label="Voltar aos cafés">↑　MOSCO</a><div class="eyebrow">Do pé à xícara</div></header>
+<h2>Quatro etapas,<br><em>nenhum atalho.</em></h2>
+<figure aria-label="Etapas do café">
+<img class="scene" draggable="false" alt="" width="1122" height="1402" loading="lazy" decoding="async" src="img/colheita-1122.webp" srcset="img/colheita-640.webp 640w, img/colheita-1122.webp 1122w" sizes="(max-width: 850px) 100vw, 51vw">
+<img class="scene" draggable="false" alt="" width="1122" height="1402" loading="lazy" decoding="async" src="img/secagem-1122.webp" srcset="img/secagem-640.webp 640w, img/secagem-1122.webp 1122w" sizes="(max-width: 850px) 100vw, 51vw">
+<img class="scene" draggable="false" alt="" width="1122" height="1402" loading="lazy" decoding="async" src="img/torra-1122.webp" srcset="img/torra-640.webp 640w, img/torra-1122.webp 1122w" sizes="(max-width: 850px) 100vw, 51vw">
+<img class="scene" draggable="false" alt="" width="1122" height="1402" loading="lazy" decoding="async" src="img/descanso-1122.webp" srcset="img/descanso-640.webp 640w, img/descanso-1122.webp 1122w" sizes="(max-width: 850px) 100vw, 51vw">
+</figure>
+<article>
+<div class="line"><div class="numbers" aria-hidden="true"><b>01</b><div class="bar"><i></i></div>04</div>
+<div class="controls"><button type="button" class="p-prev" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button type="button" class="p-next" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div>
+<div class="story" aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+</article>
+<div class="thumbs" role="group" aria-label="Escolher etapa"></div>
+</div>
+</section>
 
-    <nav class="hero__nav" id="heroNav" aria-label="Escolher blend"></nav>
+<!-- ===== Guia de moagem ===== -->
+<section id="formatos" aria-label="Guia de moagem">
+<div class="sec">
+<header><a class="chap" href="#blends" aria-label="Voltar aos cafés">↑　MOSCO</a><span class="over">Guia de moagem</span></header>
+<figure aria-label="Amostra de café">
+<div class="shot"><div class="rim"><div class="coffee" data-id="0"></div><div class="coffee" data-id="0"></div><div class="coffee hintlayer" data-id="3" aria-hidden="true" style="display:none"></div></div></div>
+<button class="zoom" aria-pressed="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="m15.4 15.4 5.6 5.6M7 10h6"/><path class="plus" d="M10 7v6"/></svg><span>Ver de perto</span></button>
+</figure>
+<article><h2>Do jeito que a sua<br><em>cozinha pede.</em></h2>
+<div class="buttons" role="group" aria-label="Formato e método de preparo">
+<button type="button" class="pick" aria-pressed=true><span class=icon><svg viewBox="0 0 44 44"><g transform="rotate(36 22 22)"><ellipse cx="22" cy="22" rx="11.5" ry="16.5"/><path d="M22 5.5C11 19 31 25 22 38.5M22 5.5C16 21 36 25 22 38.5"/></g></svg></span>Em grãos</button>
+<button type="button" class="pick" aria-pressed=false><span class=icon><svg viewBox="0 0 44 44"><path d="M6 14h26c0 11-3 18-13 18S6 24 6 14ZM32 16h3a4.5 4.5 0 0 1 0 9h-5M3 34q18 6 36 0M6 18h26M15 10c2-3-2-4 0-7M22 10c2-3-2-4 0-7"/></svg></span>Espresso</button>
+<button type="button" class="pick" aria-pressed=false><span class=icon><svg viewBox="0 0 44 44"><path d="M9 12h21l-3 11H13l-2-6-5-5h3ZM13 25h14l4 13H9ZM12 11l7-4h3l7 4M19 7V4h3v3M30 13h5q4 0 2 5l-3 7h-3l3-9h-4M18 12l1 11m6-11-2 11m-4 2-2 13m6-13 2 13M13 23v2h14v-2"/></svg></span>Moka</button>
+<button type="button" class="pick" aria-pressed=false><span class=icon><svg viewBox="0 0 44 44"><path d="M5 6h31L25 23H16ZM11 25h20M15 28h11l6 9q1 2-2 2H11q-3 0-2-2ZM35 8q10 0 4 7l-8 2M13 10l5 9m2-9v9m7-9-4 9M12 34h17"/></svg></span>Coado</button>
+<button type="button" class="pick" aria-label="Prensa francesa" aria-pressed=false><span class=icon><svg viewBox="0 0 44 44"><path d="M8 13h22v24H10V17l-4-4h2ZM11 11q10-7 19 0M20 8V5m-3-2h6v2h-6ZM30 16h4q4 0 4 4v8q0 4-4 4h-4M20 13v12m-8 0h16M10 34h20M14 37v2m12-2v2M14 21h12"/></svg></span>Prensa</button>
+<span class="track"></span></div>
+<div class="data" aria-live="polite" aria-atomic="true"><div class="titlebar"><h3 class="title">Grãos inteiros</h3><span class="count" aria-hidden="true"><b>01</b><i></i>05</span></div>
+<p></p><dl><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl></div>
+</article>
+</div>
+</section>
 
-    <div class="hero__arrows">
-      <button type="button" class="arrow magnetic" id="prevBtn" aria-label="Blend anterior" data-cursor="hover"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button type="button" class="arrow magnetic" id="nextBtn" aria-label="Próximo blend" data-cursor="hover"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    </div>
-    <div class="hero__scroll" aria-hidden="true"><span>Role</span><i></i></div>
-  </section>
+<!-- ===== Números ===== -->
+<section class="stats" aria-label="A torrefação em números">
+<div><strong>18 min</strong><span>de torra por lote</span></div><div><strong>72 h</strong><span>de descanso</span></div><div><strong>100%</strong><span>arábica</span></div><div><strong>5</strong><span>origens brasileiras</span></div>
+</section>
 
-  <!-- ===== Faixa ===== -->
-  <section class="marquee" aria-label="Destaques">
-    <div class="marquee__row" data-dir="-1"><div class="marquee__track">
-      <span>Torra lenta</span><svg><use href="#i-bean"/></svg><span>Grão inteiro</span><svg><use href="#i-bean"/></svg><span>Moído no dia do envio</span><svg><use href="#i-bean"/></svg><span>100% arábica</span><svg><use href="#i-bean"/></svg>
-    </div></div>
-    <div class="marquee__row marquee__row--alt" data-dir="1"><div class="marquee__track">
-      <span>Pequenos lotes</span><svg><use href="#i-bean"/></svg><span>72 horas de descanso</span><svg><use href="#i-bean"/></svg><span>Do produtor à xícara</span><svg><use href="#i-bean"/></svg><span>Sem pressa</span><svg><use href="#i-bean"/></svg>
-    </div></div>
-  </section>
+<!-- ===== Clube Mosco ===== -->
+<section id="assinatura" aria-label="Clube Mosco">
+<div class="sec"><header><a class="chap" href="#blends" aria-label="Voltar aos cafés">↑　MOSCO</a><span class="tag">Clube Mosco</span></header>
+<figure aria-label="Caixa do Clube Mosco">
+<div class="table" aria-hidden="true"><div class="tray"><div class="body">
+<div class="load solo" hidden><div class="bag tru"><div></div></div><div class="card"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7c-6 5-6 21 0 26M20 7c6 5 6 21 0 26" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c-2.6 4-2.6 18 0 22" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Bom café,<br>bom dia.</span></div></div>
+<div class="load duo"><div class="bag car"><div></div></div><div class="bag tru"><div></div></div></div>
+<div class="load quad" hidden><div class="bag car"><div></div></div><div class="bag tru"><div></div></div><div class="bag men"><div></div></div><div class="bag fru"><div></div></div><div class="card"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7c-6 5-6 21 0 26M20 7c6 5 6 21 0 26" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c-2.6 4-2.6 18 0 22" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Guia de preparo</span></div></div>
+<div class="dim"></div></div>
+<div class="lid"><div class="front"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7c-6 5-6 21 0 26M20 7c6 5 6 21 0 26" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c-2.6 4-2.6 18 0 22" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="title">MOSCO</span><span class="sub">TORREFAÇÃO</span></div><div class="back"></div><div class="edge"></div></div>
+</div></div>
+<button type="button" class="open" aria-controls="clubInside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 8-8 8 8M4 21l8-8 8 8"/></svg><span>Abrir a caixa</span></button>
+</figure>
+<article><h2>Café fresco na porta,<br><em>todo mês.</em></h2>
+<p class="lead">Escolha uma opção e abra a caixa para descobrir quais cafés você pode receber.</p>
+<div class="plans" role="group" aria-label="Planos">
+<button type="button" class="plan" aria-pressed="false">Avulso<small>1 pacote</small></button><button type="button" class="plan" aria-pressed="true">Rotina<small>2 pacotes</small></button><button type="button" class="plan" aria-pressed="false">Barista em casa<small>4 pacotes</small></button><div class="ink"></div>
+</div>
+<div class="details" aria-live="polite" aria-atomic="true"><div class="line"><div class="price"><small>R$</small><span id="clubPrice"></span><span class="per"></span></div><span class="post"></span></div>
+<ul class="benefits"><li></li><li></li></ul>
+</div>
+<div class="choice"><span id="preference"></span><a href="#blends">Trocar café</a></div>
+<button type="button" class="action" id="clubOrder"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></button>
+<p class="note"></p><span id="clubInside" class="inside-sr" hidden></span>
+</article>
+</div>
+</section>
 
-  <!-- ===== Manifesto ===== -->
-  <section class="manifesto" id="manifesto">
-    <div class="manifesto__art" aria-hidden="true">
-      <svg class="cup" viewBox="0 0 220 220">
-        <path class="steam" d="M88 70c-10-14 10-22 0-38"/>
-        <path class="steam" d="M110 66c-10-14 10-22 0-38"/>
-        <path class="steam" d="M132 70c-10-14 10-22 0-38"/>
-        <path class="cup__body" d="M52 92h116v38a58 58 0 0 1-116 0z"/>
-        <path class="cup__line" d="M168 102h12a20 20 0 0 1 0 40h-16"/>
-        <path class="cup__line" d="M30 196h160"/>
-        <ellipse class="cup__coffee" cx="110" cy="92" rx="58" ry="8"/>
-      </svg>
-    </div>
-    <p class="eyebrow reveal-up">Manifesto</p>
-    <p class="manifesto__text" id="manifestoText">Café bom não tem pressa. A gente torra em pequenos lotes, por dezoito minutos, e deixa o grão descansar setenta e duas horas antes de embalar. Pressa deixa o café amargo. Paciência deixa ele doce.</p>
-  </section>
-
-  <!-- ===== Processo (rolagem horizontal) ===== -->
-  <section class="process" id="processo">
-    <div class="process__head">
-      <p class="eyebrow">Do pé à xícara</p>
-      <h2 class="h2 split-lines">Quatro etapas,<br><em>nenhum atalho.</em></h2>
-    </div>
-    <div class="process__pin" id="processPin">
-      <div class="process__track" id="processTrack">
-        <article class="step">
-          <div class="step__art"><svg viewBox="0 0 240 240" aria-hidden="true">
-            <path class="draw" d="M30 210C70 150 110 120 200 40"/>
-            <path class="draw" d="M80 150c-18-6-30-22-28-44 20 0 34 14 28 44z"/>
-            <path class="draw" d="M130 104c18-2 34 8 40 28-20 6-36-4-40-28z"/>
-            <path class="draw" d="M156 70c-6-18 0-36 18-46 10 18 4 36-18 46z"/>
-            <circle class="fill-pop" cx="108" cy="140" r="11"/><circle class="fill-pop" cx="124" cy="152" r="10"/><circle class="fill-pop" cx="100" cy="160" r="9"/>
-            <circle class="fill-pop" cx="176" cy="96" r="9"/><circle class="fill-pop" cx="190" cy="108" r="8"/>
-          </svg></div>
-          <span class="step__n">01</span>
-          <h3>Colheita seletiva</h3>
-          <p>Só entram os frutos maduros, colhidos por produtores parceiros que a gente visita todo ano.</p>
-        </article>
-        <article class="step">
-          <div class="step__art"><svg viewBox="0 0 240 240" aria-hidden="true">
-            <circle class="draw sun" cx="120" cy="78" r="30"/>
-            <g class="rays"><path class="draw" d="M120 28v-14M120 142v-14M70 78H56M184 78h-14M85 43l-10-10M165 123l10 10M155 43l10-10M75 123l10 10"/></g>
-            <path class="draw" d="M24 196h192M40 176h160M56 156h128"/>
-            <g class="dots-dry"><circle cx="70" cy="170" r="4"/><circle cx="90" cy="170" r="4"/><circle cx="110" cy="170" r="4"/><circle cx="130" cy="170" r="4"/><circle cx="150" cy="170" r="4"/><circle cx="170" cy="170" r="4"/><circle cx="60" cy="190" r="4"/><circle cx="80" cy="190" r="4"/><circle cx="100" cy="190" r="4"/><circle cx="120" cy="190" r="4"/><circle cx="140" cy="190" r="4"/><circle cx="160" cy="190" r="4"/><circle cx="180" cy="190" r="4"/></g>
-          </svg></div>
-          <span class="step__n">02</span>
-          <h3>Secagem ao sol</h3>
-          <p>Os grãos secam devagar em terreiro suspenso. São até 20 dias de sol, revirados à mão.</p>
-        </article>
-        <article class="step step--wide">
-          <div class="step__art"><svg viewBox="0 0 360 240" aria-hidden="true">
-            <path class="grid" d="M40 200h300M40 160h300M40 120h300M40 80h300M40 40h300"/>
-            <path class="draw curve" d="M40 70C80 150 110 175 150 168S230 120 270 96 320 70 340 64"/>
-            <path class="draw curve curve--fast" d="M40 70C60 160 80 180 110 150S160 60 190 50 250 40 340 36"/>
-            <text x="44" y="226">0 min</text><text x="300" y="226">18 min</text>
-            <text class="lbl" x="250" y="88">Lenta</text><text class="lbl lbl--fast" x="196" y="40">Rápida</text>
-          </svg></div>
-          <span class="step__n">03</span>
-          <h3>Torra lenta</h3>
-          <p>Dezoito minutos com a temperatura subindo devagar. O açúcar do grão carameliza em vez de queimar. É daí que vem o doce.</p>
-        </article>
-        <article class="step">
-          <div class="step__art"><svg viewBox="0 0 240 240" aria-hidden="true">
-            <circle class="draw" cx="120" cy="120" r="80"/>
-            <path class="draw hand-h" d="M120 120V72"/>
-            <path class="draw hand-m" d="M120 120l38 22"/>
-            <circle cx="120" cy="120" r="5" class="fill-pop"/>
-            <path class="draw" d="M120 30v10M120 200v10M30 120h10M200 120h10"/>
-          </svg></div>
-          <span class="step__n">04</span>
-          <h3>72 horas de descanso</h3>
-          <p>O grão libera o gás da torra antes de ir para o pacote com válvula. Só então moemos, se você pedir moído.</p>
-        </article>
-      </div>
-      <div class="process__bar"><span id="processBar"></span></div>
-    </div>
-  </section>
-
-  <!-- ===== Grão ou moído ===== -->
-  <section class="formats" id="formatos">
-    <div class="formats__head">
-      <p class="eyebrow reveal-up">Grão ou moído</p>
-      <h2 class="h2 split-lines">Do jeito que a sua<br><em>cozinha pede.</em></h2>
-    </div>
-    <div class="split">
-      <article class="split__half split__half--graos" data-cursor="hover">
-        <div class="split__art" id="artGraos" aria-hidden="true"></div>
-        <div class="split__txt">
-          <h3>Em grãos</h3>
-          <p>Para quem tem moedor. O aroma fica preso no grão inteiro e dura até 60 dias depois de aberto.</p>
-          <ul><li>Mais frescor por mais tempo</li><li>Você ajusta a moagem a cada preparo</li></ul>
-        </div>
-      </article>
-      <article class="split__half split__half--moido" data-cursor="hover">
-        <div class="split__art" id="artMoido" aria-hidden="true"></div>
-        <div class="split__txt">
-          <h3>Moído na hora</h3>
-          <p>A gente mói no dia do envio, na espessura certa para o seu método. É só abrir e passar.</p>
-          <ul><li>Moagem sob medida para o seu método</li><li>Embalado com válvula, sem perder aroma</li></ul>
-        </div>
-      </article>
-    </div>
-
-    <div class="grind">
-      <div class="grind__ctrl">
-        <p class="eyebrow">Guia de moagem</p>
-        <h3 class="h3">Qual é o seu método?</h3>
-        <div class="tabs" role="tablist" aria-label="Método de preparo">
-          <button role="tab" aria-selected="true" data-m="0" data-cursor="hover">Espresso</button>
-          <button role="tab" aria-selected="false" data-m="1" data-cursor="hover">Moka</button>
-          <button role="tab" aria-selected="false" data-m="2" data-cursor="hover">Coado</button>
-          <button role="tab" aria-selected="false" data-m="3" data-cursor="hover">Prensa francesa</button>
-        </div>
-        <dl class="grind__data">
-          <div><dt>Moagem</dt><dd id="gGrind">Fina</dd></div>
-          <div><dt>Proporção</dt><dd id="gRatio">1 : 2</dd></div>
-          <div><dt>Água</dt><dd id="gTemp">93 °C</dd></div>
-          <div><dt>Tempo</dt><dd id="gTime">28 s</dd></div>
-        </dl>
-      </div>
-      <div class="grind__viz" aria-hidden="true"><svg id="grindViz" viewBox="0 0 400 260"></svg></div>
-    </div>
-  </section>
-
-  <!-- ===== Números ===== -->
-  <section class="stats">
-    <div class="stat"><b data-count="18">0</b><span>min</span><p>de torra por lote</p></div>
-    <div class="stat"><b data-count="72">0</b><span>h</span><p>de descanso antes de embalar</p></div>
-    <div class="stat"><b data-count="100">0</b><span>%</span><p>arábica de origem rastreada</p></div>
-    <div class="stat"><b data-count="5">0</b><span>origens</span><p>do Cerrado à Chapada Diamantina</p></div>
-  </section>
-
-  <!-- ===== Assinatura ===== -->
-  <section class="subs" id="assinatura">
-    <div class="subs__head">
-      <p class="eyebrow reveal-up">Assinatura</p>
-      <h2 class="h2 split-lines">Café fresco na porta,<br><em>todo mês.</em></h2>
-      <p class="subs__lead reveal-up">Escolha o plano, o blend e o formato. Você troca ou pausa quando quiser, direto pelo WhatsApp.</p>
-    </div>
-    <div class="plans">
-      <article class="plan tilt" data-cursor="hover">
-        <span class="plan__glow"></span>
-        <p class="plan__name">Avulso</p>
-        <p class="plan__price"><small>R$</small>49<small>,90</small></p>
-        <p class="plan__per">1 pacote de 250 g</p>
-        <ul><li>Qualquer blend</li><li>Grãos ou moído</li><li>Frete fixo</li></ul>
-        <a class="btn btn--line magnetic" href="#" data-plan="Avulso" target="_blank" rel="noopener"><span>Pedir agora</span></a>
-      </article>
-      <article class="plan plan--hot tilt" data-cursor="hover">
-        <span class="plan__glow"></span>
-        <p class="plan__tag">Mais pedido</p>
-        <p class="plan__name">Rotina</p>
-        <p class="plan__price"><small>R$</small>89<small>,90</small></p>
-        <p class="plan__per">2 pacotes por mês</p>
-        <ul><li>Troque o blend a cada envio</li><li>Moagem sob medida</li><li>Frete grátis</li></ul>
-        <a class="btn btn--solid magnetic" href="#" data-plan="Rotina" target="_blank" rel="noopener"><span>Assinar</span></a>
-      </article>
-      <article class="plan tilt" data-cursor="hover">
-        <span class="plan__glow"></span>
-        <p class="plan__name">Barista em casa</p>
-        <p class="plan__price"><small>R$</small>169<small>,90</small></p>
-        <p class="plan__per">4 pacotes por mês</p>
-        <ul><li>Lote especial do mês</li><li>Guia de preparo impresso</li><li>Frete grátis</li></ul>
-        <a class="btn btn--line magnetic" href="#" data-plan="Barista em casa" target="_blank" rel="noopener"><span>Assinar</span></a>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== CTA final ===== -->
-  <section class="final">
-    <div class="final__bags" aria-hidden="true">
-      <div class="final__bag" data-blend="4"></div>
-      <div class="final__bag" data-blend="0"></div>
-      <div class="final__bag" data-blend="1"></div>
-    </div>
-    <h2 class="final__title"><span class="line"><span>Sua próxima xícara</span></span><span class="line"><span><em>começa devagar.</em></span></span></h2>
-    <a class="btn btn--solid btn--lg magnetic reveal-up" id="finalBuy" href="#" target="_blank" rel="noopener" data-cursor="hover"><span>Escolher meu café</span></a>
-  </section>
+<!-- ===== Fechamento ===== -->
+<section class="closing" aria-labelledby="closingTitle"><div class="cap">Mosco Torrefação</div><h2 id="closingTitle">Sua próxima xícara<br><em>começa devagar.</em></h2><p id="recap"></p><button type="button" class="cta" id="finish">Conferir pedido <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></button><a href="#blends"><u>Escolher outro café</u></a></section>
 </main>
 
-<footer class="ftr">
-  <div class="ftr__top">
-    <div>
-      <p class="ftr__h">Mosco Torrefação</p>
-      <p>Torrefação artesanal de cafés especiais, com torra lenta em pequenos lotes.</p>
-    </div>
-    <div>
-      <p class="ftr__h">Navegue</p>
-      <p><a href="#blends">Blends</a><br><a href="#processo">Processo</a><br><a href="#formatos">Grão ou moído</a><br><a href="#assinatura">Assinatura</a></p>
-    </div>
-    <div>
-      <p class="ftr__h">Este site</p>
-      <p>Criado pela <a href="https://clickfocusbr.vercel.app" target="_blank" rel="noopener">ClickFocus</a>.<br>Landing pages que vendem.</p>
-    </div>
-  </div>
-  <div class="ftr__word" aria-hidden="true"><span>M</span><span>O</span><span>S</span><span>C</span><span>O</span></div>
-</footer>
+<footer class="foot"><span>© Mosco Torrefação</span><span>Site criado pela <a href="https://clickfocusbr.vercel.app" target="_blank" rel="noopener noreferrer">ClickFocus</a></span><a href="#blends">Voltar ao topo ↑</a></footer>
 
-<!-- Ícones reutilizados -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="g-bean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5636"/><stop offset=".55" stop-color="#5A3220"/><stop offset="1" stop-color="#2E180E"/></linearGradient>
-    <symbol id="i-bean" viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="26" ry="36" fill="url(#g-bean)"/><path d="M30 6c-9 12 9 22 0 34s9 22 0 34" fill="none" stroke="#24120A" stroke-width="4" stroke-linecap="round"/><ellipse cx="20" cy="26" rx="5" ry="11" fill="#fff" opacity=".12"/></symbol>
-  </defs>
-</svg>
+<!-- Conferência do pedido antes de abrir o WhatsApp -->
+<dialog data-lenis-prevent id="review" aria-labelledby="reviewTitle"><div class="upper">Confira seu pedido</div><h2 id="reviewTitle"></h2><p id="reviewMsg"></p>
+<a class="cta" id="reviewGo" href="#" target="_blank" rel="noopener noreferrer">Continuar no WhatsApp <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+<button type="button" class="back" id="reviewBack">Voltar</button></dialog>
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/SplitText.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="app.js"></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>
