@@ -264,12 +264,15 @@
     return el;
   });
 
-  function paintInfo(i) {
+  function paintTone(i) {
     const b = BLENDS[i];
     hero.style.setProperty('--base', b.base);
     hero.style.setProperty('--ink', b.ink);
     hero.style.setProperty('--glow', b.glow);
     themeMeta && themeMeta.setAttribute('content', b.base);
+  }
+  function paintInfo(i) {
+    const b = BLENDS[i];
     $('#origin').textContent = b.origin;
     const h1 = $('#heroTitle');
     h1.innerHTML = b.title;
@@ -298,7 +301,9 @@
     const near = () => { preload(state.coffee + 1); preload(state.coffee - 1); };
     document.readyState === 'complete' ? near() : window.addEventListener('load', near, { once: true });
     // Compra e ficha mudam na mesma ação, mesmo se a foto demorar.
+    // As cores esperam a foto, para não piscarem antes da animação.
     paintInfo(i);
+    if (first) paintTone(i);
     if (!first) hero.classList.add('chosen');
     const token = ++chooseToken;
     const f = (first && $('.frame', scene)) || makeFrame(i);
@@ -316,6 +321,7 @@
     const timer = setTimeout(() => {
       if (token !== chooseToken) return;
       clearOld();
+      paintTone(i);
       scene.dataset.status = 'Carregando foto…';
     }, 110);
     function display() {
@@ -325,6 +331,7 @@
       heroSrc[BLENDS[i].photo] = img.currentSrc || img.src;
       club.paintBags();
       f.style.visibility = '';
+      paintTone(i);
       if (first || reduced() || !window.MoscoTorra) { clearOld(); return; }
       const from = olds.filter(el => el.isConnected && el.style.visibility !== "hidden").pop();
       window.MoscoTorra.play({from, to:f, index:i, prior:Number(from?.dataset.blend ?? prior), dir, hero, blends:BLENDS, clear:clearOld});
@@ -343,6 +350,7 @@
         clearTimeout(timer);
         clearOld();
         f.remove();
+        paintTone(i);
         scene.dataset.status = 'Foto indisponível';
       };
       if (img.complete) loaded();
