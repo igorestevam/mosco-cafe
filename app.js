@@ -89,7 +89,7 @@
      PEDIDO: uma única fonte para vitrine, guia, clube e fechamento
      ========================================================= */
   const saved = Number(store.get('mosco.metodo'));
-  const hasSaved = saved >= 1 && saved <= METHODS.length;
+  const hasSaved = Number.isInteger(saved) && saved >= 1 && saved <= METHODS.length;
   const state = {
     coffee: 0,           // índice em BLENDS
     method: 0,           // 0 = em grãos; 1 a 4 = METHODS[method - 1]
@@ -206,7 +206,7 @@
     }
     lowMotion.addEventListener && lowMotion.addEventListener('change', end);
     Promise.all([document.fonts ? document.fonts.ready : null, ...images.map(decode)]).then(() => {
-      if (spent) return;
+      if (spent || images.some(im => !im.naturalWidth)) { end(); return; }
       obs = new IntersectionObserver(entries => {
         entries.forEach(e => {
           if (e.target === figure) figOk = e.intersectionRatio >= .65;
@@ -241,8 +241,6 @@
     f.style.setProperty('--patch', b.patch);
     f.style.setProperty('--label', b.patchInk);
     $('b', f).style.top = b.tarja;
-    const img = $('img', f);
-    img.addEventListener('load', () => { heroSrc[b.photo] = img.currentSrc || img.src; club.paintBags(); }, { once: true });
     return f;
   }
   const preloaded = new Set();
@@ -287,7 +285,7 @@
 
   function choose(i) {
     i = (i + BLENDS.length) % BLENDS.length;
-    if (shown === i) return;
+    if (shown === i && $('.frame', scene)) return;
     const first = shown < 0;
     state.coffee = i;
     shown = i;
@@ -296,32 +294,66 @@
     // As fotos vizinhas esperam a página terminar de carregar
     const near = () => { preload(state.coffee + 1); preload(state.coffee - 1); };
     document.readyState === 'complete' ? near() : window.addEventListener('load', near, { once: true });
-    if (first) {
-      paintInfo(i);
-      // A primeira foto já está no HTML para aparecer o quanto antes
-      const f0 = $('.frame', scene) || scene.appendChild(makeFrame(i));
-      const img = $('img', f0);
-      const keep = () => { heroSrc[BLENDS[i].photo] = img.currentSrc || img.src; club.paintBags(); };
-      img.complete ? keep() : img.addEventListener('load', keep, { once: true });
-      return;
-    }
-    hero.classList.add('chosen');
+    // Compra e ficha mudam na mesma ação, mesmo se a foto demorar.
+    paintInfo(i);
+    if (!first) hero.classList.add('chosen');
     const token = ++chooseToken;
-    const f = makeFrame(i);
-    f.style.visibility = 'hidden';
-    scene.append(f);
-    // Só revela depois de decodificar a foto (ou desistir após 700 ms)
-    Promise.race([decode($('img', f)), new Promise(r => setTimeout(r, 700))]).then(() => {
+    const f = (first && $('.frame', scene)) || makeFrame(i);
+    const img = $('img', f);
+    const olds = $$('.frame', scene).filter(el => el !== f);
+    const clearOld = () => olds.forEach(el => el.remove());
+    delete scene.dataset.status;
+    if (!first) {
+      f.style.visibility = 'hidden';
+      scene.append(f);
+    }
+    // Mantém a transição normal se o arquivo já estiver em cache.
+    // Na rede lenta, remove a imagem anterior antes de exibir a espera.
+    const timer = setTimeout(() => {
+      if (token !== chooseToken) return;
+      clearOld();
+      scene.dataset.status = 'Carregando foto…';
+    }, 110);
+    function display() {
       if (token !== chooseToken) { f.remove(); return; }
-      // Foto, cores, ficha e preço trocam juntos
-      paintInfo(i);
-      const olds = $$('.frame', scene).filter(el => el !== f);
+      clearTimeout(timer);
+      delete scene.dataset.status;
+      heroSrc[BLENDS[i].photo] = img.currentSrc || img.src;
+      club.paintBags();
       f.style.visibility = '';
-      if (reduced() || !f.animate) { olds.forEach(el => el.remove()); return; }
+      if (first || reduced() || !f.animate) { clearOld(); return; }
       const a = f.animate([{ clipPath: 'circle(0% at 60% 50%)' }, { clipPath: 'circle(80% at 60% 50%)' }],
         { duration: 640, easing: 'cubic-bezier(.48,0,.24,1)' });
-      a.onfinish = () => olds.forEach(el => el.remove());
-    });
+      a.onfinish = a.oncancel = clearOld;
+    }
+    function loadPhoto(retry) {
+      const loaded = () => {
+        if (token !== chooseToken) { f.remove(); return; }
+        if (img.naturalWidth) { decode(img).then(display); return; }
+        if (retry) {
+          const size = (img.currentSrc || img.src).endsWith('-960.webp') ? 1672 : 960;
+          img.removeAttribute('srcset');
+          img.src = `img/${BLENDS[i].photo}-${size}.webp`;
+          loadPhoto(false);
+          return;
+        }
+        clearTimeout(timer);
+        clearOld();
+        f.remove();
+        scene.dataset.status = 'Foto indisponível';
+      };
+      if (img.complete) loaded();
+      else {
+        const done = () => {
+          img.removeEventListener('load', done);
+          img.removeEventListener('error', done);
+          loaded();
+        };
+        img.addEventListener('load', done);
+        img.addEventListener('error', done);
+      }
+    }
+    loadPhoto(true);
   }
 
   modes.forEach((el, i) => el.addEventListener('click', () => applyMethod(i ? (state.method || state.lastMethod) : 0)));
@@ -469,7 +501,7 @@
     });
     return {
       near() { slides.slice(0, 2).forEach(s => { s.loading = 'eager'; }); hint(); },
-      reset() { cancelAnimationFrame(anim); still(active); }
+      reset() { token++; cancelAnimationFrame(anim); still(active); }
     };
   })();
 
@@ -549,7 +581,7 @@
     let hintApi = null;
     const hint = () => {
       // Quem já escolheu uma moagem antes não precisa da dica
-      if (hasSaved) return;
+      if (hasSaved || state.method) return;
       const pre = new Image();
       pre.src = innerWidth <= 900 ? 'img/texturas-720.webp' : 'img/texturas-1254.webp';
       const pre2 = new Image();
@@ -569,7 +601,7 @@
     return {
       near: hint,
       sync() { if (hintApi && state.method) hintApi.end(); show(state.method); },
-      reset() { cancelAnimationFrame(raf); motion(id, id, 1); }
+      reset() { cancelAnimationFrame(raf); cancelAnimationFrame(zraf); zoom(mag); motion(id, id, 0); motion(id, id, 1); }
     };
   })();
 
@@ -710,12 +742,17 @@
   lowMotion.addEventListener && lowMotion.addEventListener('change', () => { proc.reset(); guide.reset(); club.reset(); });
 
   /* ---------- Rolagem suave (desligada com movimento reduzido) ---------- */
-  let lenis = null;
-  if (!reduced() && typeof Lenis !== 'undefined') {
+  let lenis = null, lenisFrame = 0;
+  function configureScroll() {
+    cancelAnimationFrame(lenisFrame);
+    if (lenis) { lenis.destroy(); lenis = null; }
+    if (reduced() || typeof Lenis === 'undefined') return;
     lenis = new Lenis({ lerp: .12, smoothWheel: true });
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
+    const raf = t => { lenis.raf(t); lenisFrame = requestAnimationFrame(raf); };
+    lenisFrame = requestAnimationFrame(raf);
   }
+  configureScroll();
+  lowMotion.addEventListener && lowMotion.addEventListener('change', configureScroll);
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     const t = id.length > 1 && $(id);
@@ -723,6 +760,9 @@
     e.preventDefault();
     setMenu(false);
     if (dlg.open) dlg.close();
+    // A próxima tecla Tab continua na seção de destino.
+    if (!t.hasAttribute('tabindex')) t.tabIndex = -1;
+    t.focus({ preventScroll: true });
     lenis ? lenis.scrollTo(t, { duration: 1.2 }) : t.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
   }));
 

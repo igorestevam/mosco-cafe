@@ -11,7 +11,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 /* ===== Vitrine, manifesto, números, fechamento ===== */
 *{box-sizing:border-box;margin:0}
-body{background:#1b0d08;color:#fbefdd;font:500 16px/1.5 'Manrope',Arial,sans-serif,Arial,sans-serif}
+body{background:#1b0d08;color:#fbefdd;font:500 16px/1.5 'Manrope',Arial,sans-serif}
 button,select,a{font:inherit;color:inherit;touch-action:manipulation}
 a{text-decoration:none}
 button{border:0;background:none;cursor:pointer;padding:0}
@@ -507,3 +507,24 @@ dialog .back:hover{background:#f1e2cc}
 #blends .links a{min-width:44px;justify-content:center}
 #processo .controls button{min-width:44px}
 @media(max-width:900px){#blends .links a{justify-content:flex-start}}
+
+
+/* Manter foto, ficha e conferência legíveis em rede lenta e em telas baixas. */
+#heroScene[data-status]::before{content:attr(data-status);position:absolute;top:50%;left:59.5%;transform:translate(-50%,-50%);color:var(--ink);font-size:14px}
+@media(max-width:900px){#heroScene[data-status]::before{left:50%}}
+#review{overscroll-behavior:contain;max-height:92svh}
+#review .demo-note{font-size:13px;line-height:1.45;color:#6d4934}
+#reviewGo{gap:8px}
+#reviewGo svg{flex:none}
+@media(max-width:380px),(max-height:590px){
+  #review{padding:18px}
+  #review h2{font-size:27px;margin:8px 0}
+  #review p{margin-bottom:12px}
+  #reviewMsg{font-size:15px;padding:12px}
+  #reviewGo{font-size:14px;min-height:46px;padding:6px 12px}
+}
+@media(max-height:440px) and (min-width:625px){
+  #review{width:min(620px,94vw)}
+  #reviewGo,#reviewBack{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:64%;margin:0}
+  #reviewBack{width:33%}
+}
