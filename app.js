@@ -284,8 +284,11 @@
   }
 
   function choose(i) {
+    const prior = shown;
+    const dir = i >= shown ? 1 : -1;
     i = (i + BLENDS.length) % BLENDS.length;
     if (shown === i && $('.frame', scene)) return;
+    window.MoscoTorra?.stop();
     const first = shown < 0;
     state.coffee = i;
     shown = i;
@@ -300,6 +303,7 @@
     const token = ++chooseToken;
     const f = (first && $('.frame', scene)) || makeFrame(i);
     const img = $('img', f);
+    f.dataset.blend = String(i);
     const olds = $$('.frame', scene).filter(el => el !== f);
     const clearOld = () => olds.forEach(el => el.remove());
     delete scene.dataset.status;
@@ -321,10 +325,9 @@
       heroSrc[BLENDS[i].photo] = img.currentSrc || img.src;
       club.paintBags();
       f.style.visibility = '';
-      if (first || reduced() || !f.animate) { clearOld(); return; }
-      const a = f.animate([{ clipPath: 'circle(0% at 60% 50%)' }, { clipPath: 'circle(80% at 60% 50%)' }],
-        { duration: 640, easing: 'cubic-bezier(.48,0,.24,1)' });
-      a.onfinish = a.oncancel = clearOld;
+      if (first || reduced() || !window.MoscoTorra) { clearOld(); return; }
+      const from = olds.filter(el => el.isConnected && el.style.visibility !== "hidden").pop();
+      window.MoscoTorra.play({from, to:f, index:i, prior:Number(from?.dataset.blend ?? prior), dir, hero, blends:BLENDS, clear:clearOld});
     }
     function loadPhoto(retry) {
       const loaded = () => {
@@ -767,6 +770,7 @@
   }));
 
   choose(0);
+  window.MoscoTorra?.prepare();
   club.paintBags();
   changed();
 })();
