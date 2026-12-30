@@ -351,7 +351,7 @@ dialog .cta{background:#341b0e;color:#ffefdd;justify-content:center;font-size:15
 #assinatura button:focus-visible{outline:3px solid #ca8954;outline-offset:3px}
 #assinatura .sec{display:grid;grid-template-columns:46% 54%;grid-template-rows:auto 1fr;min-height:100svh;max-width:2300px;margin:auto;--edge:5.2vw}
 #assinatura header,#assinatura article{margin-inline:var(--edge)}
-#assinatura header,#assinatura .brand,#assinatura .tag,#assinatura .plans,#assinatura .line,#assinatura .action,#assinatura .open,#assinatura .tip,#assinatura .price,#assinatura .summary{display:flex;align-items:center;justify-content:space-between}
+#assinatura header,#assinatura .brand,#assinatura .tag,#assinatura .plans,#assinatura .line,#assinatura .action,#assinatura .tip,#assinatura .price,#assinatura .summary{display:flex;align-items:center;justify-content:space-between}
 #assinatura header{height:clamp(86px,12.5vh,136px);border-bottom:1px solid var(--line)}
 #assinatura .brand{gap:10px;font:440 29px/.95 'Fraunces',Georgia,serif;letter-spacing:-1px}
 #assinatura .logo__mark{width:41px}
@@ -414,13 +414,9 @@ dialog .cta{background:#341b0e;color:#ffefdd;justify-content:center;font-size:15
 #assinatura .front:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 0%,#ffedcc26 50%,transparent 90%);opacity:var(--gloss,0);pointer-events:none}
 #assinatura .back{transform:translateZ(-.65cqw) rotateX(180deg);background:linear-gradient(#64371f,#4c2917 65%,#281006);color:#e5bd88;justify-content:flex-start;padding-top:7.7cqw;font:italic 360 4.2cqw 'Fraunces',Georgia,serif}
 #assinatura .edge{position:absolute;inset:auto 0 0;height:.7cqw;background:#30150b;transform-origin:bottom;transform:rotateX(90deg)}
-#assinatura .open{position:absolute;left:50%;bottom:5%;translate:-50% 0;gap:10px;background:#2a160eea;color:#fff4e0;white-space:nowrap;padding:0 22px;height:48px;border-radius:40px;font-size:14px;font-weight:650;box-shadow:0 3px 14px #36180629}
-#assinatura .open svg{width:20px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-#assinatura .open[aria-expanded=true] svg{transform:rotate(180deg)}
 #assinatura .inside-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-#assinatura figure{cursor:pointer;touch-action:manipulation}
 @media(hover:hover){#assinatura .plan:hover{color:#9b5227}
-#assinatura .open:hover,#assinatura .action:hover{background:#542e18}}
+#assinatura .action:hover{background:#542e18}}
 @media(min-width:881px) and (max-aspect-ratio:3/2){#assinatura .sec{grid-template-columns:45% 55%;--edge:4vw}
 #assinatura figure{max-height:65vw;align-self:center;width:100%;height:100%}
 #assinatura .plan{font-size:14px}}
@@ -432,7 +428,6 @@ dialog .cta{background:#341b0e;color:#ffefdd;justify-content:center;font-size:15
 #assinatura .plan{padding-bottom:12px;gap:3px}
 #assinatura .benefits{margin:2.1vh 0 3vh;gap:6px}
 #assinatura .price{font-size:37px}
-#assinatura .open{bottom:13px;height:44px}
 #assinatura .action{height:49px}
 #assinatura .note{margin-top:10px}
 #assinatura .lead{font-size:15px;margin-top:1.5vh}
@@ -446,7 +441,6 @@ dialog .cta{background:#341b0e;color:#ffefdd;justify-content:center;font-size:15
 #assinatura .tag:before{width:18px}
 #assinatura article{width:calc(100% - 2 * var(--edge));padding:22px 0 20px}
 #assinatura figure{height:min(95vw,535px);min-height:min(95vw,535px);flex:1 1 auto;max-height:min(103vw,580px)}
-#assinatura .open{height:44px;bottom:3.2%;padding:0 17px;font-size:13px;gap:8px}
 #assinatura h2{font-size:min(9.6vw,52px);line-height:1.01}
 #assinatura .lead{display:none}
 #assinatura .plans{margin:20px 0 15px}
