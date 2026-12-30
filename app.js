@@ -618,10 +618,10 @@
      ========================================================= */
   const club = (() => {
     const sec = $('#assinatura');
-    const plans = $$('.plan', sec), boxes = $$('.load', sec), fig = $('figure', sec), openBtn = $('.open', sec);
+    const plans = $$('.plan', sec), boxes = $$('.load', sec), fig = $('figure', sec);
     const lid = $('.lid', sec), dim = $('.dim', sec), inside = $('#clubInside');
     const CLS = ['tru', 'car', 'men', 'fru', 'cla'];
-    let index = 1, content = 1, angle = 0, open = false, anim = 0, hintApi = null;
+    let index = 1, content = 1, angle = 0, open = false, anim = 0, inView = false, onScreen = false, ready = false, wait = 0;
     $$('.bag>div', sec).forEach(el => { el.innerHTML = '<span class="stamp">MOÍDO</span>'; });
 
     function update(n) {
@@ -654,30 +654,24 @@
       dim.style.transform = `translateY(-${ease(v) * 62}%)`;
       lid.style.boxShadow = `0 ${(1 - v) * .7}cqw ${(1 - v) * 1.1}cqw #2108006b`;
     }
-    function indicator(v) {
-      open = v;
-      $('span', openBtn).textContent = v ? 'Fechar a caixa' : 'Abrir a caixa';
-      openBtn.setAttribute('aria-expanded', String(v));
-      inside.hidden = !v;
-      openBtn.setAttribute('aria-label', v ? 'Fechar a caixa. ' + inside.textContent : 'Abrir a caixa');
-    }
     // Troca de plano: fecha a tampa (até 510 ms), troca o conteúdo e abre de novo (880 ms)
-    function change(n, show = true) {
-      hintApi && hintApi.end();
+    function change(n) {
+      const show = onScreen; // fora da tela, a caixa espera fechada
+      clearTimeout(wait);
       cancelAnimationFrame(anim);
       const before = angle, swap = n !== content && before > 0;
       update(n);
       if (!swap) fill(n);
-      indicator(show);
+      open = show;
       const first = swap ? Math.round(510 * before) : 0;
       const second = show ? Math.round(880 * (swap ? 1 : 1 - before)) : Math.round(650 * before);
-      if (reduced() || (!first && !second)) { fill(n); indicator(show); rotate(show ? 1 : 0); return; }
+      if (reduced() || (!first && !second)) { fill(n); rotate(show ? 1 : 0); return; }
       const start = performance.now();
       const draw = now => {
         const ms = Math.max(0, now - start);
         if (ms < first) rotate(before * (1 - ease(ms / first)));
         else {
-          if (content !== n) { fill(n); indicator(show); }
+          if (content !== n) fill(n);
           const a = swap ? 0 : before;
           rotate(a + ((show ? 1 : 0) - a) * ease((ms - first) / Math.max(second, 1)));
         }
@@ -685,7 +679,11 @@
       };
       anim = requestAnimationFrame(draw);
     }
-    function choosePlan(n) { state.plan = n; changed(); change(n); }
+    function choosePlan(n) {
+      const same = n === index;
+      state.plan = n; changed();
+      if (!same || !open) change(n);
+    }
     plans.forEach((b, k) => {
       b.addEventListener('click', () => choosePlan(k));
       b.addEventListener('keydown', e => {
@@ -695,24 +693,36 @@
         plans[nx].focus(); choosePlan(nx);
       });
     });
-    fig.addEventListener('click', () => change(index, !open));
     $('#clubOrder').addEventListener('click', () => order(index));
 
-    update(1); fill(1); indicator(false); rotate(0);
+    // Abre sozinha quando metade da caixa aparece. Ao sair da tela, volta a ficar fechada.
+    function arrive() {
+      clearTimeout(wait);
+      if (ready && inView && !open) wait = setTimeout(() => change(index), 200);
+    }
+    function close() {
+      clearTimeout(wait); cancelAnimationFrame(anim);
+      open = false; fill(index); rotate(0);
+    }
+    function watch() {
+      if (!('IntersectionObserver' in window)) { onScreen = true; change(index); return; }
+      const size = innerWidth <= 900 ? 720 : 1254;
+      const photos = ['tampa', 'bandeja'].map(name => { const im = new Image(); im.src = `img/${name}-${size}.webp`; return decode(im); });
+      Promise.race([Promise.all(photos), new Promise(r => setTimeout(r, 2500))]).then(() => { ready = true; arrive(); });
+      new IntersectionObserver(entries => {
+        const e = entries[entries.length - 1];
+        onScreen = e.isIntersecting;
+        inView = e.intersectionRatio >= .5;
+        if (!onScreen) close(); else arrive();
+      }, { threshold: [0, .5] }).observe(fig);
+    }
 
-    const hint = () => {
-      const pre = new Image();
-      pre.src = innerWidth <= 900 ? 'img/tampa-720.webp' : 'img/tampa-1254.webp';
-      hintApi = makeHint({
-        section: sec, figure: fig, controls: openBtn, cue: openBtn, images: [pre],
-        ready: () => !open,
-        draw: k => rotate(.355 * k)
-      });
-    };
+    update(1); fill(1); rotate(0);
+
     return {
-      near: hint,
-      sync() { update(index); fill(index); indicator(open); },
-      reset() { cancelAnimationFrame(anim); fill(index); indicator(open); rotate(open ? 1 : 0); },
+      near: watch,
+      sync() { update(index); fill(content); },
+      reset() { cancelAnimationFrame(anim); fill(index); rotate(open ? 1 : 0); },
       // A caixa usa a mesma foto que a vitrine já baixou
       paintBags() {
         BLENDS.forEach(b => {
