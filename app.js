@@ -264,11 +264,15 @@
     return el;
   });
 
-  function paintInfo(i) {
+  function paintTone(i) {
     const b = BLENDS[i];
     hero.style.setProperty('--base', b.base);
     hero.style.setProperty('--ink', b.ink);
     hero.style.setProperty('--glow', b.glow);
+  }
+
+  function paintInfo(i) {
+    const b = BLENDS[i];
     themeMeta && themeMeta.setAttribute('content', b.base);
     $('#origin').textContent = b.origin;
     const h1 = $('#heroTitle');
@@ -284,8 +288,11 @@
   }
 
   function choose(i) {
+    const prior = shown;
+    const dir = i >= shown ? 1 : -1;
     i = (i + BLENDS.length) % BLENDS.length;
     if (shown === i && $('.frame', scene)) return;
+    window.MoscoTorra?.stop();
     const first = shown < 0;
     state.coffee = i;
     shown = i;
@@ -296,10 +303,12 @@
     document.readyState === 'complete' ? near() : window.addEventListener('load', near, { once: true });
     // Compra e ficha mudam na mesma ação, mesmo se a foto demorar.
     paintInfo(i);
+    if (first || reduced() || !window.MoscoTorra) paintTone(i);
     if (!first) hero.classList.add('chosen');
     const token = ++chooseToken;
     const f = (first && $('.frame', scene)) || makeFrame(i);
     const img = $('img', f);
+    f.dataset.blend = String(i);
     const olds = $$('.frame', scene).filter(el => el !== f);
     const clearOld = () => olds.forEach(el => el.remove());
     delete scene.dataset.status;
@@ -307,13 +316,12 @@
       f.style.visibility = 'hidden';
       scene.append(f);
     }
-    // Mantém a transição normal se o arquivo já estiver em cache.
-    // Na rede lenta, remove a imagem anterior antes de exibir a espera.
+    // A foto anterior só sai quando a próxima está pronta. Assim uma
+    // decodificação lenta não interrompe a cena com um quadro vazio.
     const timer = setTimeout(() => {
       if (token !== chooseToken) return;
-      clearOld();
       scene.dataset.status = 'Carregando foto…';
-    }, 110);
+    }, 420);
     function display() {
       if (token !== chooseToken) { f.remove(); return; }
       clearTimeout(timer);
@@ -321,10 +329,9 @@
       heroSrc[BLENDS[i].photo] = img.currentSrc || img.src;
       club.paintBags();
       f.style.visibility = '';
-      if (first || reduced() || !f.animate) { clearOld(); return; }
-      const a = f.animate([{ clipPath: 'circle(0% at 60% 50%)' }, { clipPath: 'circle(80% at 60% 50%)' }],
-        { duration: 640, easing: 'cubic-bezier(.48,0,.24,1)' });
-      a.onfinish = a.oncancel = clearOld;
+      if (first || reduced() || !window.MoscoTorra || document.hidden) { paintTone(i); clearOld(); return; }
+      const from = olds.filter(el => el.isConnected && el.style.visibility !== "hidden").pop();
+      window.MoscoTorra.play({from, to:f, index:i, prior:Number(from?.dataset.blend ?? prior), dir, hero, blends:BLENDS, clear:clearOld});
     }
     function loadPhoto(retry) {
       const loaded = () => {
@@ -340,6 +347,7 @@
         clearTimeout(timer);
         clearOld();
         f.remove();
+        paintTone(i);
         scene.dataset.status = 'Foto indisponível';
       };
       if (img.complete) loaded();
@@ -767,6 +775,7 @@
   }));
 
   choose(0);
+  window.MoscoTorra?.prepare();
   club.paintBags();
   changed();
 })();
