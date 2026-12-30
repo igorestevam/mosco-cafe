@@ -528,18 +528,20 @@ dialog .back:hover{background:#f1e2cc}
   #reviewBack{width:33%}
 }
 
-/* Camadas temporárias da vitrine. Os controles continuam livres. */
-#blends .roast-stage,#blends .roast-stage > *:not(.roast-contact),#blends .roast-face,#blends .roast-bag{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+/* A foto original fica no lugar durante a troca inteira. */
+#blends .roast-stage,#blends .roast-stage > .roast-bg,#blends .roast-bounds,
+#blends .roast-origin,#blends .roast-beans,#blends .roast-face,#blends .roast-bag{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 }
 #blends .roast-stage{isolation:isolate}
-#blends .roast-origin,#blends .roast-face{background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-#blends .roast-bag{transform-origin:59.7% 84.8%;will-change:transform,opacity;z-index:2}
-#blends .roast-contact{position:absolute;left:45.3%;width:29.15%;height:7%;top:81.7%;z-index:1;background:radial-gradient(ellipse closest-side,#170800e3,#1a0803a6 48%,transparent);pointer-events:none}
+#blends .roast-origin,#blends .roast-face{background-position:center;background-size:cover;background-repeat:no-repeat}
+#blends .roast-bag{transform-origin:59.7% 67%;will-change:transform,opacity;z-index:2}
+#blends .roast-contact{position:absolute;left:45.3%;width:29.15%;height:7%;top:81.7%;z-index:1;background:radial-gradient(ellipse closest-side,#160800e8,#1a08039e 42%,transparent);pointer-events:none}
+#blends .roast-detail{position:absolute;z-index:3;will-change:transform,opacity;pointer-events:none}
 #blends .roast-shade{position:absolute;inset:0;background:linear-gradient(98deg,transparent 42%,#ffdb9366 49%,transparent 55%,#0e0101ba 70%,transparent 80%);pointer-events:none}
 #blends .roast-origin{z-index:3}
 #blends .roast-beans{z-index:4}
-#blends .roast-live > b{visibility:hidden}
+#blends .roast-bounds{z-index:2}
 #blends .roast-bag.has-fold::before{
   content:"";position:absolute;left:68%;width:2.74%;top:73.8%;bottom:15.26%;
   background:linear-gradient(100deg,#40150000,#511c004d),var(--bag-art) 49.93% 82.3% / 3650% 872%;transform:scaleX(-1);border-radius:0 0 0 18%;
@@ -550,6 +552,13 @@ dialog .back:hover{background:#f1e2cc}
 #blends .frame[data-blend="3"]{scale:.975}
 #blends .frame[data-blend="4"]{scale:1.012}
 @media(min-width:901px){
- #blends .roast-bounds{mask-image:linear-gradient(90deg,transparent 28%,black 46% 71%,transparent 78%)}
+ #blends .roast-bounds{mask-image:linear-gradient(90deg,transparent 27%,black 39% 81%,transparent 90%)}
 }
-#blends .roast-bounds{z-index:2}
+@media(max-width:900px){
+ /* A altura da cena independe do comprimento do nome do blend. */
+ #blends h1,#blends h1.long{min-height:min(13.2vw,70px)}
+}
+#heroScene[data-status]::before{
+  z-index:1;background:var(--base);border-radius:20px;padding:.5em 1em;
+  pointer-events:none;white-space:nowrap
+}

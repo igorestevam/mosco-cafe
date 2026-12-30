@@ -9,18 +9,14 @@ Landing page de uma torrefação, com vitrine de cinco cafés, guia de moagem, c
 
 Site estático, sem build. A página usa só o Lenis, em `vendor/`.
 
-## Vitrine com queda de grãos
+## Movimento da vitrine
 
-Esta pasta contém o site completo da Mosco. Para testar, extraia o ZIP e abra o index.html ou sirva a pasta com um servidor estático. A troca ocorre ao escolher um café, tocar nas setas ou deslizar a foto. O botão de conferência mostra a mensagem. A ação seguinte abre uma conversa real no WhatsApp.
+O script `torra.js`, carregado antes de `app.js`, anima as mesmas fotos usadas em repouso. Os contornos em `details` seguem a ordem de `BLENDS` e usam coordenadas de 960 × 540. Atualize esses contornos ao trocar as fotos. A tarja “Moído” fica vinculada ao pacote. O módulo de animação não controla a compra.
 
-### Integração com a última revisão
+Os ingredientes se acomodam até 0,90 s. No trecho final, as camadas já alinhadas revelam a textura e a iluminação originais. O efeito inteiro termina em 1,34 s. Os grãos em primeiro plano usam duas sequências de rotações pré-renderizadas em `img/graos-3d.webp`. A troca ainda funciona sem esse arquivo e respeita a preferência de movimento reduzido.
 
-- A partir de Mosco_Revisado, os arquivos alterados são index.html, app.js, style.css e este README. Os arquivos novos são torra.js e img/graos-3d.webp. Se a versão do repositório tiver mudanças posteriores, integre apenas essas diferenças e preserve a capa de compartilhamento mais recente.
-- A ordem dos scripts é Lenis, torra.js e app.js. O catálogo e o pedido continuam em app.js. O módulo torra.js só controla a transição. A ficha muda junto com o pedido, inclusive se a foto ainda estiver carregando.
-- A cena usa as fotos já aprovadas, máscaras alinhadas com a silhueta de cada embalagem e um único WebP transparente com duas sequências de 32 ângulos de grãos modelados em 3D. Cada troca muda as trajetórias. Os grãos maiores passam junto à câmera e os menores podem quicar na mesa.
-- A entrada dura cerca de 0,8 s. As últimas partículas desaparecem em 1,56 s. O controle responde durante toda a troca. Com redução de movimento ativa, a foto troca diretamente. Sem o arquivo de grãos, a escolha de café permanece disponível.
-- O recorte foi ajustado individualmente para esta série de fotos. Ao substituir uma foto, confira os contornos, a posição da tarja de moagem e o ponto de contato com a mesa, especialmente no Caramelo & Baunilha, cuja flor cobre parte do canto direito.
+Para conferir localmente, rode `python3 -m http.server 8080` na pasta do projeto e abra http://localhost:8080. Percorra os cinco cafés, inverta a direção, troque a moagem durante a transição e confirme o resumo do pedido. O botão seguinte abre uma conversa real no WhatsApp.
 
-### Conferência antes de publicar
+## Integração com o repositório
 
-Compare a troca nos dois sentidos, entre Menta e Frutas Cítricas e entre Clássico e Trufado. Faça trocas rápidas com a opção Moído marcada e confira o nome e o preço no pedido. Teste também no Safari de um iPhone. Não é necessário enviar uma mensagem. As gravações da transição servem apenas como referência visual.
+O pacote contém o site completo. Em relação à revisão 9eb8706 de igorestevam/mosco-cafe, a vitrine altera `index.html`, `style.css` e `app.js`. Os arquivos novos são `torra.js` e `img/graos-3d.webp`. Ao integrar em outra revisão, preserve mudanças mais recentes. Mantenha a ordem dos scripts Lenis, torra.js e app.js. As gravações servem para avaliação e não entram no site.
